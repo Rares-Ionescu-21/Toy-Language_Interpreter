@@ -1,5 +1,6 @@
 package interpreter.model.exp;
 
+import interpreter.exceptions.ADTException;
 import interpreter.exceptions.ExpressionException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
@@ -10,7 +11,7 @@ public record VarExp(String id) implements IExp {
     public IValue eval(IDictionary<String, IValue> symTable, IHeap heap) throws ExpressionException {
         try {
             return symTable.lookup(id);
-        } catch (Exception e) {
+        } catch (ADTException e) {
             throw new ExpressionException("variable '" + id + "' is not defined");
         }
     }

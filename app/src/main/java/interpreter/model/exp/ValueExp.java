@@ -6,7 +6,7 @@ import interpreter.model.value.IValue;
 
 public record ValueExp(IValue value) implements IExp {
     @Override
-    public IValue eval(IDictionary<String, IValue> symTable, IHeap heap){
+    public IValue eval(IDictionary<String, IValue> symTable, IHeap heap) {
         return value;
     }
 

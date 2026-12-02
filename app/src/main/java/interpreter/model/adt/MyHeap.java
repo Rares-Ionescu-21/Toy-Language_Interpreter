@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 public class MyHeap implements IHeap {
     private Map<Integer, IValue> heap = new HashMap<>();
-    private int nextFree = 1; // address 0 means null
+    private int nextFree = 1;
 
     @Override
     public int allocate(IValue value) {

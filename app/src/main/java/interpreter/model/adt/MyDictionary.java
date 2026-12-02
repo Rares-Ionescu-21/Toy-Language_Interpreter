@@ -44,12 +44,21 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
     }
 
     @Override
-    public String toString() {
-        return map.toString();
+    public Map<K, V> toMap() {
+        return Map.copyOf(map);
     }
 
     @Override
-    public Map<K, V> toMap() {
-        return Map.copyOf(map);
+    public IDictionary<K, V> copy() {
+        MyDictionary<K, V> cloned = new MyDictionary<>();
+        for (Map.Entry<K, V> entry : map.entrySet()) {
+            cloned.put(entry.getKey(), entry.getValue());
+        }
+        return cloned;
+    }
+
+    @Override
+    public String toString() {
+        return map.toString();
     }
 }

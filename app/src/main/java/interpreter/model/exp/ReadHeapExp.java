@@ -15,7 +15,6 @@ public record ReadHeapExp(IExp exp) implements IExp {
         if (!(val instanceof RefValue ref))
             throw new ExpressionException("rH: " + exp + " is not a reference");
 
-        // Per the PDF, a missing address inside MyHeap throws ADTException automatically
         return heap.get(ref.address());
     }
 

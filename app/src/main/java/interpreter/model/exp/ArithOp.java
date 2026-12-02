@@ -5,8 +5,12 @@ public enum ArithOp {
 
     private final String symbol;
 
-    ArithOp(String symbol) { this.symbol = symbol; }
+    ArithOp(String symbol) {
+        this.symbol = symbol;
+    }
 
     @Override
-    public String toString() { return symbol; }
+    public String toString() {
+        return symbol;
+    }
 }

@@ -1,7 +1,6 @@
 package interpreter.model.adt;
 
 import interpreter.exceptions.ADTException;
-
 import java.util.List;
 
 public interface IList<T> {

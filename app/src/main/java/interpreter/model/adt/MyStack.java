@@ -8,7 +8,10 @@ import java.util.List;
 public class MyStack<T> implements IStack<T> {
     private final Deque<T> stack = new ArrayDeque<>();
 
-    @Override public void push(T v) { stack.push(v); }
+    @Override
+    public void push(T v) {
+        stack.push(v);
+    }
 
     @Override
     public T pop() throws ADTException {
@@ -22,9 +25,18 @@ public class MyStack<T> implements IStack<T> {
         return stack.peek();
     }
 
-    @Override public boolean isEmpty() { return stack.isEmpty(); }
+    @Override
+    public boolean isEmpty() {
+        return stack.isEmpty();
+    }
 
-    @Override public List<T> toList() { return List.copyOf(stack); }
+    @Override
+    public List<T> toList() {
+        return List.copyOf(stack);
+    }
 
-    @Override public String toString() { return stack.toString(); }
+    @Override
+    public String toString() {
+        return stack.toString();
+    }
 }

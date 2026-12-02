@@ -2,7 +2,6 @@ package interpreter.model.adt;
 
 import interpreter.exceptions.ADTException;
 import interpreter.model.value.IValue;
-
 import java.util.Map;
 
 public interface IHeap {
