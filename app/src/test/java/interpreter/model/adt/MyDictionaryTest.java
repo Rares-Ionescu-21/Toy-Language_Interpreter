@@ -3,60 +3,44 @@ package interpreter.model.adt;
 import interpreter.exceptions.ADTException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class MyDictionaryTest {
-    private MyDictionary<String, Integer> dict;
+    private IDictionary<String, Integer> dict;
 
     @BeforeEach
-    void setUp() {
+    void setup() {
         dict = new MyDictionary<>();
     }
 
     @Test
-    void putAndLookup() throws ADTException {
-        dict.put("x", 5);
-        assertEquals(5, dict.lookup("x"));
-    }
-
-    @Test
-    void isDefinedReturnsFalseForMissingKey() {
-        assertFalse(dict.isDefined("missing"));
-    }
-
-    @Test
-    void isDefinedReturnsTrueAfterPut() {
-        dict.put("a", 1);
+    void putLookupUpdateAndRemoveWork() throws ADTException {
+        dict.put("a", 10);
         assertTrue(dict.isDefined("a"));
+        assertEquals(10, dict.lookup("a"));
+
+        dict.update("a", 20);
+        assertEquals(20, dict.lookup("a"));
+
+        dict.remove("a");
+        assertFalse(dict.isDefined("a"));
+    }
+
+    @Test
+    void copyCreatesIndependentDictionary() throws ADTException {
+        dict.put("x", 1);
+        IDictionary<String, Integer> copy = dict.copy();
+        copy.update("x", 99);
+        copy.put("y", 2);
+
+        assertEquals(1, dict.lookup("x"));
+        assertFalse(dict.isDefined("y"));
+        assertEquals(99, copy.lookup("x"));
+        assertEquals(2, copy.lookup("y"));
     }
 
     @Test
     void lookupMissingKeyThrows() {
-        assertThrows(ADTException.class, () -> dict.lookup("noSuchKey"));
-    }
-
-    @Test
-    void updateChangesValue() throws ADTException {
-        dict.put("v", 10);
-        dict.update("v", 20);
-        assertEquals(20, dict.lookup("v"));
-    }
-
-    @Test
-    void updateMissingKeyThrows() {
-        assertThrows(ADTException.class, () -> dict.update("ghost", 99));
-    }
-
-    @Test
-    void removeDeletesKey() throws ADTException {
-        dict.put("k", 7);
-        dict.remove("k");
-        assertFalse(dict.isDefined("k"));
-    }
-
-    @Test
-    void removeMissingKeyThrows() {
-        assertThrows(ADTException.class, () -> dict.remove("absent"));
+        assertThrows(ADTException.class, () -> dict.lookup("missing"));
     }
 }

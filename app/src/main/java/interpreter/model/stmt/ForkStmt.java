@@ -10,11 +10,11 @@ public record ForkStmt(IStmt stmt) implements IStmt {
     public Optional<PrgState> execute(PrgState state) throws MyException {
         PrgState child = new PrgState(
                 new MyStack<>(),
-                state.getSymTable().copy(),
-                state.getOut(),
-                state.getFileTable(),
-                state.getHeap(),
-                stmt
+                state.getSymTable().copy(), // separate copy of SymTable
+                state.getOut(),             // shared
+                state.getFileTable(),       // shared
+                state.getHeap(),            // shared
+                stmt                        // child's program
         );
         return Optional.of(child);
     }

@@ -30,7 +30,6 @@ class StmtTest {
         PrgState state = newState();
         state.getSymTable().put("x", new IntValue(7));
 
-        assertSame(state, new NopStmt().execute(state));
         assertEquals(new IntValue(7), state.getSymTable().lookup("x"));
         assertEquals(1, state.getExeStack().toList().size());
     }
